@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASEL | التعليم والتدريب</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.education-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+    color: #252447;
+}
+.edu-hero {
+    background: linear-gradient(135deg,#302b85,#7655d9);
+    color: white;
+    padding: 55px 25px;
+    border-radius: 25px;
+    text-align: center;
+    margin: 25px 0;
+}
+.edu-hero h1 {font-size: 35px; margin-bottom: 15px;}
+.edu-hero p {font-size: 17px; line-height: 1.9;}
+.edu-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 12px;
+    margin: 25px 0;
+}
+.edu-controls input,.edu-controls select {
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 15px;
+    background: white;
+}
+.edu-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+.edu-buttons button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: #5143b8;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+.edu-buttons button.active {background:#211b68;}
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+.course-card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 5px 22px #25244712;
+    border: 1px solid #eee;
+}
+.course-icon {font-size: 38px;}
+.course-card h3 {color:#393080;}
+.course-card p {line-height:1.8;color:#666;}
+.course-info {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:15px 0;
+}
+.course-info span {
+    background:#f0edff;
+    color:#5143b8;
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+.course-card button {
+    border:none;
+    padding:10px 13px;
+    border-radius:10px;
+    margin:4px 2px;
+    cursor:pointer;
+    background:#5143b8;
+    color:white;
+}
+.course-card .fav {background:#fff0f3;color:#b52b55;}
+.course-details {
+    display:none;
+    background:#f7f5ff;
+    padding:12px;
+    border-radius:10px;
+    margin-top:12px;
+    line-height:1.8;
+}
+#courseCount {color:#6256a8;margin:15px 0;}
+#emptyMessage {display:none;text-align:center;padding:30px;}
+.edu-note {
+    background:#fff8e8;
+    padding:15px;
+    border-radius:12px;
+    line-height:1.8;
+    margin-top:25px;
+}
+@media(max-width:600px) {
+    .edu-hero h1 {font-size:27px;}
+}
+</style>
+</head>
+
+<body>
+
+<header style="padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <h2 style="color:#5143b8;">WASEL 💜</h2>
+    <a href="../index.html" style="text-decoration:none;color:#5143b8;">العودة للرئيسية ←</a>
+</header>
+
+<main class="education-page">
+
+<section class="edu-hero">
+    <h1>التعليم والتدريب 🎓</h1>
+    <p>
+        تعلّم مهارات جديدة، اكتشف مجالات مختلفة،
+        وابحث عن الدورة التي تناسب اهتماماتك وقدراتك.
+        التعليم متاح للجميع مع أدوات وصول ذكية.
+    </p>
+</section>
+
+<h2>اكتشف الدورات التعليمية</h2>
+<p>ابحث عن دورة أو مجال تريد تعلمه.</p>
+
+<div class="edu-controls">
+    <input type="text" id="searchInput" placeholder="🔍 ابحث عن دورة أو مهارة...">
+
+    <select id="categoryFilter">
+        <option value="all">جميع المجالات</option>
+        <option value="برمجة">البرمجة</option>
+        <option value="ذكاء أعمال">ذكاء الأعمال</option>
+        <option value="لغات">اللغات</option>
+        <option value="مهارات">المهارات</option>
+        <option value="تصميم">التصميم</option>
+    </select>
+
+    <select id="levelFilter">
+        <option value="all">جميع المستويات</option>
+        <option value="مبتدئ">مبتدئ</option>
+        <option value="متوسط">متوسط</option>
+        <option value="متقدم">متقدم</option>
+    </select>
+</div>
+
+<div class="edu-buttons">
+    <button id="allBtn" class="active" onclick="showAll()">كل الدورات</button>
+    <button id="favBtn" onclick="showFavorites()">⭐ دوراتي المفضلة</button>
+    <button onclick="voiceSearch()">🎤 البحث بالصوت</button>
+    <button id="simpleBtn" onclick="toggleSimple()">📖 الشرح المبسط: مغلق</button>
+</div>
+
+<p id="courseCount"></p>
+
+<div class="course-grid" id="courseGrid"></div>
+<div id="emptyMessage">لا توجد دورات مطابقة لبحثك حالياً.</div>
+
+<div class="edu-note">
+    <strong>💡 ملاحظة مهمة:</strong>
+    هذه المنصة تعرض دورات تجريبية لأغراض المشروع.
+    لا تمثل تسجيلًا فعليًا في دورات أو شهادات معتمدة.
+</div>
+
+</main>
+
+<script>
+const courses = [
+{
+id:1, icon:"💻", title:"أساسيات Python",
+category:"برمجة", level:"مبتدئ", duration:"4 أسابيع",
+description:"تعلم أساسيات لغة Python وكتابة أول برنامج لك.",
+simple:"ستتعلم كيف تكتب أوامر بسيطة باستخدام لغة Python."
+},
+{
+id:2, icon:"📊", title:"مقدمة في ذكاء الأعمال",
+category:"ذكاء أعمال", level:"مبتدئ", duration:"3 أسابيع",
+description:"تعرف على مفهوم ذكاء الأعمال وكيفية تحويل البيانات إلى معلومات مفيدة.",
+simple:"ستتعلم كيف نستخدم البيانات لفهم الأعمال واتخاذ القرارات."
+},
+{
+id:3, icon:"📈", title:"Power BI وتحليل البيانات",
+category:"ذكاء أعمال", level:"متوسط", duration:"5 أسابيع",
+description:"تعلم إنشاء التقارير ولوحات المعلومات التفاعلية.",
+simple:"ستتعلم كيف تحول الأرقام إلى رسوم وتقارير سهلة الفهم."
+},
+{
+id:4, icon:"🌍", title:"اللغة الإنجليزية للمبتدئين",
+category:"لغات", level:"مبتدئ", duration:"6 أسابيع",
+description:"تعلم الكلمات الأساسية والمحادثات اليومية باللغة الإنجليزية.",
+simple:"ستتعلم كلمات وجملاً إنجليزية تستخدمها كل يوم."
+},
+{
+id:5, icon:"🎨", title:"أساسيات التصميم",
+category:"تصميم", level:"مبتدئ", duration:"3 أسابيع",
+description:"اكتشف مبادئ التصميم والألوان والتنسيق البصري.",
+simple:"ستتعلم كيف تصمم أشياء جميلة وتختار الألوان المناسبة."
+},
+{
+id:6, icon:"🧠", title:"التفكير النقدي وحل المشكلات",
+category:"مهارات", level:"متوسط", duration:"2 أسبوع",
+description:"طور مهارات التفكير والتحليل واتخاذ القرارات.",
+simple:"ستتعلم كيف تفكر في المشكلة وتجد لها حلولاً."
+},
+{
+id:7, icon:"🐍", title:"Python للمستوى المتوسط",
+category:"برمجة", level:"متوسط", duration:"5 أسابيع",
+description:"تعلم الدوال والقوائم والبرمجة الكينونية والتعامل مع الملفات.",
+simple:"ستتعلم أدوات برمجية جديدة لبناء برامج أكثر تطوراً."
+},
+{
+id:8, icon:"🎨", title:"تصميم واجهات المستخدم UI/UX",
+category:"تصميم", level:"متقدم", duration:"6 أسابيع",
+description:"تعلم تصميم تجارب وواجهات رقمية سهلة الاستخدام.",
+simple:"ستتعلم كيف تصمم تطبيقات ومواقع مريحة للمستخدم."
+},
+{
+id:9, icon:"🗣️", title:"مهارات التواصل",
+category:"مهارات", level:"مبتدئ", duration:"2 أسبوع",
+description:"طور مهارات الاستماع والتحدث والعمل مع الآخرين.",
+simple:"ستتعلم كيف تتواصل مع الناس بطريقة واضحة."
+},
+{
+id:10, icon:"📉", title:"تحليل البيانات المتقدم",
+category:"ذكاء أعمال", level:"متقدم", duration:"6 أسابيع",
+description:"استكشف طرق تحليل البيانات واستخراج الأنماط والمؤشرات.",
+simple:"ستتعلم كيف تكتشف المعلومات المهمة داخل البيانات."
+}
+];
+
+let favorites = JSON.parse(localStorage.getItem("waselCourses") || "[]");
+let favoritesOnly = false;
+let simpleMode = false;
+
+const grid = document.getElementById("courseGrid");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const levelFilter = document.getElementById("levelFilter");
+
+function renderCourses() {
+    const search = searchInput.value.trim().toLowerCase();
+    const category = categoryFilter.value;
+    const level = levelFilter.value;
+
+    const filtered = courses.filter(course => {
+        const matchesSearch =
+            (course.title + course.description + course.category)
+            .toLowerCase().includes(search);
+
+        const matchesCategory =
+            category === "all" || course.category === category;
+
+        const matchesLevel =
+            level === "all" || course.level === level;
+
+        const matchesFavorite =
+            !favoritesOnly || favorites.includes(course.id);
+
+        return matchesSearch && matchesCategory &&
+               matchesLevel && matchesFavorite;
+    });
+
+    grid.innerHTML = "";
+
+    filtered.forEach(course => {
+        const isFavorite = favorites.includes(course.id);
+
+        const card = document.createElement("article");
+        card.className = "course-card";
+
+        card.innerHTML = `
+            <div class="course-icon">${course.icon}</div>
+            <h3>${course.title}</h3>
+            <p>${simpleMode ? course.simple : course.description}</p>
+
+            <div class="course-info">
+                <span>${course.category}</span>
+                <span>${course.level}</span>
+                <span>⏱ ${course.duration}</span>
+            </div>
+
+            <button onclick="readCourse(${course.id})">🔊 استمع</button>
+            <button class="fav" onclick="toggleFavorite(${course.id})">
+                ${isFavorite ? "❤️ إزالة من المفضلة" : "⭐ حفظ"}
+            </button>
+            <button onclick="toggleDetails(${course.id})">عرض التفاصيل</button>
+
+            <div class="course-details" id="details-${course.id}">
+                <strong>عن الدورة:</strong>
+                <p>${course.description}</p>
+                <p>المستوى: ${course.level}</p>
+                <p>المدة: ${course.duration}</p>
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+
+    document.getElementById("courseCount").textContent =
+        `عدد الدورات المعروضة: ${filtered.length}`;
+
+    document.getElementById("emptyMessage").style.display =
+        filtered.length ? "none" : "block";
+}
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+    } else {
+        favorites.push(id);
+    }
+
+    localStorage.setItem("waselCourses", JSON.stringify(favorites));
+    renderCourses();
+}
+
+function showAll() {
+    favoritesOnly = false;
+    document.getElementById("allBtn").classList.add("active");
+    document.getElementById("favBtn").classList.remove("active");
+    renderCourses();
+}
+
+function showFavorites() {
+    favoritesOnly = true;
+    document.getElementById("favBtn").classList.add("active");
+    document.getElementById("allBtn").classList.remove("active");
+    renderCourses();
+}
+
+function toggleDetails(id) {
+    const details = document.getElementById("details-" + id);
+    details.style.display =
+        details.style.display === "block" ? "none" : "block";
+}
+
+function readCourse(id) {
+    const course = courses.find(item => item.id === id);
+    if (!course) return;
+
+    speechSynthesis.cancel();
+
+    const text = course.title + ". " +
+        course.description + ". المستوى " +
+        course.level + ". المدة " + course.duration;
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "ar-SA";
+    speechSynthesis.speak(speech);
+}
+
+function toggleSimple() {
+    simpleMode = !simpleMode;
+
+    document.getElementById("simpleBtn").textContent =
+        simpleMode
+        ? "📖 الشرح المبسط: مفتوح"
+        : "📖 الشرح المبسط: مغلق";
+
+    renderCourses();
+}
+
+function voiceSearch() {
+    const Recognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!Recognition) {
+        alert("البحث الصوتي غير مدعوم في هذا المتصفح. جربي Chrome.");
+        return;
+    }
+
+    const recognition = new Recognition();
+    recognition.lang = "ar-SA";
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        searchInput.value = event.results[0][0].transcript;
+        favoritesOnly = false;
+        renderCourses();
+    };
+
+    recognition.onerror = function() {
+        alert("لم نتمكن من سماع الصوت. حاولي مرة أخرى.");
+    };
+}
+
+searchInput.addEventListener("input", renderCourses);
+categoryFilter.addEventListener("change", renderCourses);
+levelFilter.addEventListener("change", renderCourses);
+
+renderCourses();
+</script>
+
+<script src="../js/accessibility.js"></script>
+
+</body>
+</html>

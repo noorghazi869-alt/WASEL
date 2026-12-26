@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASEL | صعوبات التعلم</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body{background:#f7f6ff;color:#29264c}
+main{max-width:1050px;margin:auto;padding:25px 18px}
+.hero{background:linear-gradient(135deg,#5143b8,#9670dc);color:white;text-align:center;padding:45px 20px;border-radius:22px;margin:20px 0}
+.hero h1{font-size:32px}
+.hero p{line-height:2}
+.panel{background:white;padding:22px;border-radius:17px;margin:20px 0;box-shadow:0 5px 20px #2221}
+button{background:#5143b8;color:white;border:0;border-radius:11px;padding:12px 18px;margin:5px;cursor:pointer;font-size:16px}
+input,select{padding:13px;border:1px solid #ddd;border-radius:10px;margin:8px;width:100%;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#f3f0ff;border-radius:15px;padding:20px;line-height:1.9}
+.card h3{color:#5143b8}
+.big{font-size:22px;line-height:2}
+</style>
+</head>
+<body>
+<header style="padding:20px;display:flex;justify-content:space-between">
+<h2 style="color:#5143b8">WASEL 💜</h2>
+<a href="../index.html">الرئيسية ←</a>
+</header>
+
+<main>
+<section class="hero">
+<h1>التعلم بطريقة تناسبك 🧠</h1>
+<p>كل شخص يتعلم بطريقة مختلفة. واصل يساعدك على فهم المعلومات وتنظيمها والتقدم خطوة بخطوة.</p>
+</section>
+
+<section class="panel">
+<h2>🔎 ابحث عن موضوع</h2>
+<input id="search" placeholder="مثلاً: البرمجة، الرياضيات، القراءة..." oninput="filterLessons()">
+<label>حجم الخط</label>
+<button onclick="changeFont(2)">تكبير الخط +</button>
+<button onclick="changeFont(-2)">تصغير الخط −</button>
+<button onclick="readLesson()">🔊 اقرأ المحتوى</button>
+<button onclick="speechSynthesis.cancel()">⏹ إيقاف القراءة</button>
+</section>
+
+<section class="panel">
+<h2>📚 طرق تعلم مختلفة</h2>
+<div class="cards" id="lessons">
+<div class="card">
+<h3>🧩 التعلم خطوة بخطوة</h3>
+<p>قسّم المهمة الكبيرة إلى خطوات صغيرة، وأنجز كل خطوة قبل الانتقال إلى التالية.</p>
+</div>
+<div class="card">
+<h3>🎨 التعلم البصري</h3>
+<p>استخدم الألوان والرسومات والمخططات لتوضيح المعلومات وربط الأفكار.</p>
+</div>
+<div class="card">
+<h3>🔊 التعلم بالاستماع</h3>
+<p>استمع إلى النصوص والدروس الصوتية وكرر المعلومات المهمة.</p>
+</div>
+<div class="card">
+<h3>🔁 التكرار والمراجعة</h3>
+<p>راجع المعلومات أكثر من مرة، واختبر نفسك بأسئلة قصيرة.</p>
+</div>
+<div class="card">
+<h3>⏱️ تنظيم وقت الدراسة</h3>
+<p>ادرس لفترة قصيرة، ثم خذ استراحة، وارجع لإكمال المهمة.</p>
+</div>
+<div class="card">
+<h3>📝 تبسيط المعلومات</h3>
+<p>اكتب الفكرة بكلماتك واستخدم أمثلة بسيطة لفهمها.</p>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>🎯 اختبر فهمك</h2>
+<p id="question">ما أفضل طريقة لفهم مهمة كبيرة؟</p>
+<button onclick="answer(false)">أحاول إنجازها كلها مرة واحدة</button>
+<button onclick="answer(true)">أقسمها إلى خطوات صغيرة</button>
+<p id="result"></p>
+</section>
+
+<section class="panel">
+<h2>💜 تذكّر</h2>
+<p>التعلم ليس سباقاً. خذ وقتك واختر الطريقة التي تساعدك على الفهم.</p>
+</section>
+</main>
+
+<script>
+let fontSize=16;
+function changeFont(amount){
+fontSize=Math.max(14,Math.min(30,fontSize+amount));
+document.querySelectorAll("main p,main h2,main h3").forEach(el=>el.style.fontSize=fontSize+"px");
+}
+function readLesson(){
+let text=document.querySelector("main").innerText;
+let speech=new SpeechSynthesisUtterance(text);
+speech.lang="ar-SA";
+speechSynthesis.cancel();
+speechSynthesis.speak(speech);
+}
+function filterLessons(){
+let value=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll("#lessons .card").forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
+});
+}
+function answer(correct){
+document.getElementById("result").textContent=correct?"ممتاز! إجابة صحيحة 👏":"حاول مرة ثانية. تقسيم المهمة يساعد على فهمها.";
+}
+</script>
+<script src="../js/accessibility.js"></script>
+</body>
+</html>

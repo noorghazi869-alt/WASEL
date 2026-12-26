@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASEL AI | المساعد الذكي</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+*{box-sizing:border-box}
+body{background:#f5f4fc;color:#29264c}
+header{padding:18px 25px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;background:white}
+header a{color:#5143b8;text-decoration:none}
+main{max-width:1000px;margin:auto;padding:20px}
+.hero{background:linear-gradient(135deg,#302b85,#8960dc);color:white;padding:35px 20px;border-radius:22px;text-align:center;margin:15px 0}
+.hero h1{font-size:30px}
+.hero p{line-height:1.9}
+.chat-box{background:white;border-radius:20px;box-shadow:0 5px 25px #2221;overflow:hidden}
+.chat-header{background:#5143b8;color:white;padding:17px;font-size:19px}
+.chat-messages{height:390px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:13px}
+.message{max-width:85%;padding:14px 17px;border-radius:15px;line-height:1.9;white-space:pre-wrap}
+.bot{background:#f0edff;align-self:flex-start}
+.user{background:#5143b8;color:white;align-self:flex-end}
+.chat-input{display:flex;gap:8px;padding:13px;border-top:1px solid #eee}
+.chat-input input{flex:1;min-width:0;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+button{border:0;border-radius:11px;padding:12px 16px;background:#5143b8;color:white;cursor:pointer;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.tools button{background:#ece9ff;color:#393080}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.suggestions button{background:white;color:#5143b8;border:1px solid #ddd}
+.note{background:#fff5df;padding:15px;border-radius:12px;line-height:1.9;margin-top:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2 style="color:#5143b8">WASEL 💜</h2>
+<a href="../index.html">العودة للرئيسية ←</a>
+</header>
+
+<main>
+
+<section class="hero">
+<h1>✨ مرحباً بك في WASEL AI</h1>
+<p>مساعدك الذكي للوصول إلى الخدمات والمعلومات بطريقة أسهل.<br>اسأل، استكشف، ودع واصل يساعدك.</p>
+</section>
+
+<div class="chat-box">
+
+<div class="chat-header">🤖 المساعد الذكي WASEL</div>
+
+<div class="chat-messages" id="messages">
+<div class="message bot">
+أهلاً بك! أنا مساعد واصل الذكي 💜
+كيف أستطيع مساعدتك اليوم؟
+</div>
+</div>
+
+<div class="suggestions">
+<button onclick="quickAsk('ما الخدمات الموجودة في واصل؟')">ما خدمات واصل؟</button>
+<button onclick="quickAsk('كيف أستخدم خدمات المكفوفين؟')">خدمات المكفوفين</button>
+<button onclick="quickAsk('كيف أبحث عن وظيفة؟')">البحث عن وظيفة</button>
+<button onclick="quickAsk('كيف أستخدم خدمات التعليم؟')">التعليم والتدريب</button>
+</div>
+
+<div class="chat-input">
+<input id="userInput" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button onclick="sendMessage()">إرسال</button>
+</div>
+
+<div class="tools">
+<button onclick="startVoice()">🎤 تحدث</button>
+<button onclick="stopReading()">⏹ إيقاف الصوت</button>
+<button onclick="clearChat()">🗑 مسح المحادثة</button>
+</div>
+
+</div>
+
+<div class="note">
+<strong>ملاحظة:</strong>
+هذه نسخة أولية تفاعلية من مساعد واصل، تعتمد حاليًا على ردود مبرمجة مسبقًا.
+سيتم ربطها بنموذج ذكاء اصطناعي حقيقي في المرحلة التالية.
+</div>
+
+</main>
+
+<script>
+const messages=document.getElementById("messages");
+
+function addMessage(text,type){
+const div=document.createElement("div");
+div.className="message "+type;
+div.textContent=text;
+messages.appendChild(div);
+messages.scrollTop=messages.scrollHeight;
+}
+
+function getReply(question){
+const q=question.toLowerCase();
+
+if(q.includes("مرحبا")||q.includes("اهلا")||q.includes("السلام")){
+return "أهلاً وسهلاً بك في واصل 💜 أنا هنا لمساعدتك. ما الخدمة التي تبحث عنها؟";
+}
+
+if(q.includes("خدمات")||q.includes("واصل")){
+return "يوفر واصل أقسامًا متعددة:\n🏠 العقارات\n🚗 السيارات\n🛍️ التسوق\n💼 الوظائف\n🎓 التعليم\n🩺 الصحة والرعاية\n🏛️ الخدمات الحكومية\n🏡 الخدمات اليومية.\n\nيمكنك استكشافها من الصفحة الرئيسية.";
+}
+
+if(q.includes("كفيف")||q.includes("مكفوف")||q.includes("بصر")){
+return "يوفر واصل صفحة للمكفوفين وضعاف البصر، تتضمن قراءة النصوص صوتيًا، وتكبير الخط، وأدوات تسهّل تصفح المعلومات.";
+}
+
+if(q.includes("صم")||q.includes("سمع")||q.includes("اصم")){
+return "يوفر واصل أدوات للصم وضعاف السمع، مثل تحويل الكلام إلى نص وعرض المعلومات والتعليمات كتابيًا.";
+}
+
+if(q.includes("نطق")||q.includes("تواصل")){
+return "يمكنك استخدام صفحة التواصل والنطق لتحويل النص إلى كلام، واستخدام عبارات جاهزة للتعبير عن احتياجاتك.";
+}
+
+if(q.includes("تعلم")||q.includes("دورة")||q.includes("تعليم")){
+return "يمكنك زيارة قسم التعليم والتدريب للبحث عن دورات تجريبية حسب المجال والمستوى، وحفظ الدورات المفضلة.";
+}
+
+if(q.includes("وظيف")||q.includes("عمل")){
+return "يمكنك زيارة قسم الوظائف لاستكشاف فرص العمل والتدريب التجريبية والبحث حسب المجال.";
+}
+
+if(q.includes("سيار")){
+return "افتح قسم السيارات للبحث في السيارات التجريبية وتصفيتها حسب النوع والسعر والسنة.";
+}
+
+if(q.includes("عقار")||q.includes("بيت")||q.includes("منزل")){
+return "يمكنك زيارة قسم العقارات والبحث عن العقارات التجريبية حسب المدينة والنوع والميزانية.";
+}
+
+if(q.includes("تسوق")||q.includes("منتج")){
+return "في قسم التسوق يمكنك استعراض المنتجات التجريبية وتصنيفها وإضافتها إلى سلة تجريبية.";
+}
+
+if(q.includes("صحة")||q.includes("طبيب")){
+return "في قسم الصحة والرعاية ستجد معلومات توعوية عن التغذية والنشاط البدني والرعاية الصحية. المعلومات ليست تشخيصًا طبيًا.";
+}
+
+if(q.includes("حكوم")){
+return "في قسم الخدمات الحكومية ستجد معلومات عامة عن الوثائق والخدمات والإجراءات. المعاملات الفعلية تحتاج إلى الجهات الرسمية.";
+}
+
+if(q.includes("كبار السن")){
+return "يوفر واصل صفحة لكبار السن بخط قابل للتكبير وقراءة صوتية وخدمات يومية وتذكيرات محفوظة على الجهاز.";
+}
+
+if(q.includes("مساعد")||q.includes("ذكاء")){
+return "أنا مساعد واصل في نسختي التجريبية. أستطيع حاليًا الإجابة عن أسئلة محددة حول أقسام المنصة وخدماتها.";
+}
+
+return "شكرًا لسؤالك 💜 أستطيع مساعدتك حاليًا في التعرف على أقسام واصل وخدمات الوصول. جرب أن تسألني عن التعليم أو الوظائف أو السيارات أو الصحة أو أدوات المكفوفين والصم.";
+}
+
+function sendMessage(){
+const input=document.getElementById("userInput");
+const question=input.value.trim();
+if(!question)return;
+
+addMessage(question,"user");
+input.value="";
+
+const reply=getReply(question);
+setTimeout(()=>addMessage(reply,"bot"),350);
+}
+
+function quickAsk(question){
+document.getElementById("userInput").value=question;
+sendMessage();
+}
+
+function startVoice(){
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Recognition){
+alert("البحث الصوتي غير مدعوم في هذا المتصفح. جرب Chrome.");
+return;
+}
+const recognition=new Recognition();
+recognition.lang="ar-SA";
+recognition.start();
+recognition.onresult=function(event){
+document.getElementById("userInput").value=event.results[0][0].transcript;
+sendMessage();
+};
+}
+
+function stopReading(){
+speechSynthesis.cancel();
+}
+
+function clearChat(){
+messages.innerHTML="";
+addMessage("تم مسح المحادثة. كيف أستطيع مساعدتك؟ 💜","bot");
+speechSynthesis.cancel();
+}
+</script>
+
+<script src="../js/accessibility.js"></script>
+</body>
+</html>

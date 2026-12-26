@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASEL | كبار السن</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body{background:#f8f7ff;color:#29264c}
+main{max-width:1050px;margin:auto;padding:25px 18px}
+.hero{background:linear-gradient(135deg,#5143b8,#9472d9);color:white;text-align:center;padding:45px 20px;border-radius:22px;margin:20px 0}
+.hero h1{font-size:34px}
+.hero p{font-size:19px;line-height:2}
+.panel{background:white;padding:23px;border-radius:18px;margin:20px 0;box-shadow:0 5px 20px #2221}
+button{background:#5143b8;color:white;border:0;border-radius:12px;padding:14px 19px;margin:6px;cursor:pointer;font-size:18px}
+input,select{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;margin:8px 0;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#f1efff;padding:22px;border-radius:15px;line-height:2}
+.card h3{color:#5143b8}
+.big{font-size:23px!important;line-height:2.1!important}
+.reminder{background:#f2efff;padding:14px;border-radius:12px;margin:10px 0}
+</style>
+</head>
+<body>
+
+<header style="padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+<h2 style="color:#5143b8">WASEL 💜</h2>
+<a href="../index.html">العودة للرئيسية ←</a>
+</header>
+
+<main>
+<section class="hero">
+<h1>مرحباً بك في واصل 👵💜</h1>
+<p>حياة أسهل، خطوات أوضح، وخدمات أقرب إليك. صممنا هذه الصفحة لتكون سهلة القراءة والاستخدام.</p>
+</section>
+
+<section class="panel">
+<h2>⚙️ خصص الصفحة حسب راحتك</h2>
+<button onclick="changeFont(2)">تكبير الخط +</button>
+<button onclick="changeFont(-2)">تصغير الخط −</button>
+<button onclick="toggleContrast()">تباين عالٍ</button>
+<button onclick="readPage()">🔊 اقرأ الصفحة</button>
+<button onclick="stopReading()">⏹ إيقاف الصوت</button>
+</section>
+
+<section class="panel">
+<h2>🧭 خدمات تساعدك يومياً</h2>
+<div class="cards">
+<div class="card">
+<h3>🏥 الخدمات الصحية</h3>
+<p>الوصول إلى معلومات الرعاية الصحية والخدمات الطبية.</p>
+<a href="health.html">اكتشف الخدمات</a>
+</div>
+<div class="card">
+<h3>🛒 التسوق</h3>
+<p>استكشف المنتجات والاحتياجات اليومية.</p>
+<a href="shopping.html">اكتشف التسوق</a>
+</div>
+<div class="card">
+<h3>🏠 العقارات</h3>
+<p>ابحث عن معلومات المنازل والعقارات.</p>
+<a href="real-estate.html">اكتشف العقارات</a>
+</div>
+<div class="card">
+<h3>🚗 المواصلات والسيارات</h3>
+<p>استكشف خيارات السيارات والمعلومات المتعلقة بها.</p>
+<a href="cars.html">اكتشف السيارات</a>
+</div>
+<div class="card">
+<h3>🏛️ الخدمات الحكومية</h3>
+<p>تعرف على الخدمات والمعلومات الحكومية.</p>
+<a href="government.html">اكتشف الخدمات</a>
+</div>
+<div class="card">
+<h3>🤝 المساعدة والتواصل</h3>
+<p>استخدم أدوات واصل للوصول إلى المعلومات بسهولة.</p>
+<a href="../index.html">الصفحة الرئيسية</a>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>⏰ تذكير شخصي</h2>
+<p>اكتب تذكيراً تريد أن تتذكره.</p>
+<input id="reminderText" placeholder="مثلاً: موعد الطبيب">
+<input id="reminderTime" type="datetime-local">
+<button onclick="addReminder()">➕ إضافة تذكير</button>
+<div id="reminders"></div>
+</section>
+
+<section class="panel">
+<h2>💜 نصائح للاستخدام المريح</h2>
+<div class="cards">
+<div class="card">
+<h3>👓 رؤية أوضح</h3>
+<p>كبّر حجم الخط حتى تصبح المعلومات أسهل للقراءة.</p>
+</div>
+<div class="card">
+<h3>🔊 استمع للمعلومات</h3>
+<p>استخدم زر القراءة الصوتية للاستماع إلى محتوى الصفحة.</p>
+</div>
+<div class="card">
+<h3>🖱️ استخدام بسيط</h3>
+<p>اضغط على الأزرار الكبيرة للوصول إلى الخدمات بسهولة.</p>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+let fontSize=18;
+function changeFont(amount){
+fontSize=Math.max(16,Math.min(32,fontSize+amount));
+document.querySelectorAll("main p,main h2,main h3,main a").forEach(el=>{
+el.style.fontSize=fontSize+"px";
+});
+}
+function toggleContrast(){
+document.body.classList.toggle("high-contrast");
+if(document.body.classList.contains("high-contrast")){
+document.body.style.background="#000";
+document.body.style.color="#fff";
+document.querySelectorAll(".panel,.card,.reminder").forEach(el=>{
+el.style.background="#222";
+el.style.color="#fff";
+});
+}else{
+document.body.style.background="#f8f7ff";
+document.body.style.color="#29264c";
+document.querySelectorAll(".panel").forEach(el=>el.style.background="white");
+document.querySelectorAll(".card,.reminder").forEach(el=>{
+el.style.background="#f1efff";
+el.style.color="#29264c";
+});
+}
+}
+function readPage(){
+speechSynthesis.cancel();
+let speech=new SpeechSynthesisUtterance(document.querySelector("main").innerText);
+speech.lang="ar-SA";
+speechSynthesis.speak(speech);
+}
+function stopReading(){speechSynthesis.cancel();}
+
+function addReminder(){
+const text=document.getElementById("reminderText").value.trim();
+const time=document.getElementById("reminderTime").value;
+if(!text||!time){alert("اكتب التذكير وحدد موعده");return;}
+const reminders=JSON.parse(localStorage.getItem("waselSeniorReminders")||"[]");
+reminders.push({text,time});
+localStorage.setItem("waselSeniorReminders",JSON.stringify(reminders));
+document.getElementById("reminderText").value="";
+document.getElementById("reminderTime").value="";
+renderReminders();
+}
+function renderReminders(){
+const reminders=JSON.parse(localStorage.getItem("waselSeniorReminders")||"[]");
+const container=document.getElementById("reminders");
+container.innerHTML="";
+reminders.forEach((item,index)=>{
+const box=document.createElement("div");
+box.className="reminder";
+const info=document.createElement("p");
+info.textContent=item.text+" — "+new Date(item.time).toLocaleString("ar");
+const remove=document.createElement("button");
+remove.textContent="حذف التذكير";
+remove.onclick=()=>{
+reminders.splice(index,1);
+localStorage.setItem("waselSeniorReminders",JSON.stringify(reminders));
+renderReminders();
+};
+box.append(info,remove);
+container.appendChild(box);
+});
+}
+renderReminders();
+</script>
+
+<script src="../js/accessibility.js"></script>
+</body>
+</html>

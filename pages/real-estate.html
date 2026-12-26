@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASEL | العقارات والمنازل</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f6f7ff;
+    color: #252344;
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+.logo {
+    color: #6554d9;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+header a {
+    color: #6554d9;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(130deg,#5141bd,#927df5);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(30px,5vw,45px);
+}
+
+.hero p {
+    line-height: 1.9;
+}
+
+.search-section {
+    max-width: 1100px;
+    margin: -25px auto 35px;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px #29235b15;
+    position: relative;
+    width: 90%;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+    color: #252344;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.primary {
+    background: #6554d9;
+    color: white;
+}
+
+.secondary {
+    background: #eeeaff;
+    color: #5544c2;
+}
+
+.search-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.properties {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.property {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #0000000c;
+}
+
+.property-image {
+    height: 190px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#ded9ff,#f4eaff);
+    font-size: 75px;
+}
+
+.property-content {
+    padding: 20px;
+}
+
+.property h3 {
+    margin-top: 0;
+}
+
+.property p {
+    color: #73738a;
+    line-height: 1.8;
+}
+
+.price {
+    color: #6554d9;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.tag {
+    background: #f0edff;
+    color: #5544c2;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.property-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.property-actions button {
+    flex: 1;
+}
+
+#comparison {
+    margin-top: 30px;
+    padding: 20px;
+    background: #eeeaff;
+    border-radius: 16px;
+    display: none;
+}
+
+#message {
+    margin-top: 15px;
+    line-height: 1.8;
+    color: #5141bd;
+}
+
+footer {
+    background: #242044;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 55px;
+}
+
+button:focus, a:focus, input:focus, select:focus {
+    outline: 3px solid #ff9c36;
+    outline-offset: 3px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .search-section {
+        margin-top: -15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">WASEL.</div>
+    <a href="life.html">← العودة لخدمات الحياة</a>
+</header>
+
+<section class="hero">
+    <h1>🏡 منزلك القادم يبدأ من هنا</h1>
+    <p>
+        اكتشف المنازل والعقارات، وابحث عن المكان الذي يناسب احتياجاتك.
+        تجربة سهلة ومتاحة للجميع.
+    </p>
+</section>
+
+<section class="search-section">
+
+    <h2>ابحث عن عقارك</h2>
+
+    <div class="search-grid">
+
+        <div>
+            <label for="city">المدينة</label>
+            <select id="city">
+                <option value="">كل المدن</option>
+                <option value="عمان">عمان</option>
+                <option value="إربد">إربد</option>
+                <option value="الزرقاء">الزرقاء</option>
+                <option value="العقبة">العقبة</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="type">نوع العقار</label>
+            <select id="type">
+                <option value="">كل الأنواع</option>
+                <option value="شقة">شقة</option>
+                <option value="فيلا">فيلا</option>
+                <option value="منزل">منزل</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="budget">أعلى ميزانية (دينار)</label>
+            <input type="number" id="budget" placeholder="مثلاً 100000">
+        </div>
+
+        <div>
+            <label for="rooms">عدد الغرف على الأقل</label>
+            <select id="rooms">
+                <option value="">أي عدد</option>
+                <option value="1">غرفة واحدة</option>
+                <option value="2">غرفتان</option>
+                <option value="3">3 غرف</option>
+                <option value="4">4 غرف أو أكثر</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="search-actions">
+        <button class="primary" id="searchBtn">🔍 ابحث الآن</button>
+        <button class="secondary" id="voiceBtn">🎤 ابحث بالصوت</button>
+        <button class="secondary" id="resetBtn">إعادة ضبط</button>
+    </div>
+
+    <div id="message" aria-live="polite">
+        يمكنك البحث بالكتابة أو استخدام الميكروفون.
+    </div>
+
+</section>
+
+<main>
+
+    <div class="section-heading">
+        <div>
+            <h2>العقارات المتاحة للاستكشاف</h2>
+            <p id="resultCount">العقارات التجريبية المعروضة</p>
+        </div>
+    </div>
+
+    <div class="properties" id="properties"></div>
+
+    <section id="comparison">
+        <h2>⚖️ مقارنة العقارات</h2>
+        <div id="comparisonContent"></div>
+        <button class="secondary" id="clearCompare">إلغاء المقارنة</button>
+    </section>
+
+</main>
+
+<footer>
+    WASEL © 2026 — التكنولوجيا للجميع، والحياة أسهل للجميع.
+</footer>
+
+<script>
+const properties = [
+    {
+        id: 1,
+        name: "شقة عصرية في عبدون",
+        city: "عمان",
+        type: "شقة",
+        price: 85000,
+        rooms: 3,
+        area: 150,
+        emoji: "🏢",
+        description: "شقة واسعة بتصميم عصري، مع مصعد وموقف سيارة."
+    },
+    {
+        id: 2,
+        name: "فيلا عائلية في دابوق",
+        city: "عمان",
+        type: "فيلا",
+        price: 220000,
+        rooms: 4,
+        area: 280,
+        emoji: "🏡",
+        description: "فيلا عائلية مع حديقة ومساحات داخلية واسعة."
+    },
+    {
+        id: 3,
+        name: "شقة مميزة في إربد",
+        city: "إربد",
+        type: "شقة",
+        price: 55000,
+        rooms: 2,
+        area: 120,
+        emoji: "🏠",
+        description: "شقة مناسبة للعائلات الصغيرة وقريبة من الخدمات."
+    },
+    {
+        id: 4,
+        name: "منزل مستقل في الزرقاء",
+        city: "الزرقاء",
+        type: "منزل",
+        price: 70000,
+        rooms: 3,
+        area: 180,
+        emoji: "🏘️",
+        description: "منزل مستقل بمساحة جيدة وتصميم عملي."
+    },
+    {
+        id: 5,
+        name: "شقة مطلة في العقبة",
+        city: "العقبة",
+        type: "شقة",
+        price: 95000,
+        rooms: 2,
+        area: 135,
+        emoji: "🌊",
+        description: "شقة قريبة من البحر ومناسبة للسكن أو الاستثمار."
+    }
+];
+
+let comparisonList = [];
+
+const propertiesContainer = document.getElementById("properties");
+const message = document.getElementById("message");
+
+function renderProperties(list) {
+
+    propertiesContainer.innerHTML = "";
+
+    document.getElementById("resultCount").textContent =
+        "عدد النتائج: " + list.length;
+
+    if (list.length === 0) {
+        propertiesContainer.innerHTML =
+            "<p>لم نجد عقارات مطابقة. جرب تغيير خيارات البحث.</p>";
+        return;
+    }
+
+    list.forEach(property => {
+
+        const card = document.createElement("article");
+        card.className = "property";
+
+        card.innerHTML = `
+            <div class="property-image" aria-hidden="true">
+                ${property.emoji}
+            </div>
+
+            <div class="property-content">
+                <h3>${property.name}</h3>
+
+                <div class="price">
+                    ${property.price.toLocaleString("en-US")} دينار
+                </div>
+
+                <div class="tags">
+                    <span class="tag">${property.city}</span>
+                    <span class="tag">${property.type}</span>
+                    <span class="tag">${property.rooms} غرف</span>
+                    <span class="tag">${property.area} م²</span>
+                </div>
+
+                <p>${property.description}</p>
+
+                <div class="property-actions">
+                    <button class="primary details-btn">
+                        التفاصيل
+                    </button>
+
+                    <button class="secondary compare-btn">
+                        + مقارنة
+                    </button>
+                </div>
+            </div>
+        `;
+
+        card.querySelector(".details-btn").addEventListener("click", () => {
+            readProperty(property);
+        });
+
+        card.querySelector(".compare-btn").addEventListener("click", () => {
+            addComparison(property.id);
+        });
+
+        propertiesContainer.appendChild(card);
+    });
+}
+
+function searchProperties() {
+
+    const city = document.getElementById("city").value;
+    const type = document.getElementById("type").value;
+    const budget = Number(document.getElementById("budget").value);
+    const rooms = Number(document.getElementById("rooms").value);
+
+    const filtered = properties.filter(property => {
+
+        return (!city || property.city === city) &&
+               (!type || property.type === type) &&
+               (!budget || property.price <= budget) &&
+               (!rooms || property.rooms >= rooms);
+    });
+
+    renderProperties(filtered);
+
+    message.textContent = "تم تحديث نتائج البحث.";
+}
+
+function readProperty(property) {
+
+    if (!("speechSynthesis" in window)) {
+        message.textContent = "قراءة الصوت غير مدعومة في هذا المتصفح.";
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const text = `
+        ${property.name}.
+        المدينة: ${property.city}.
+        النوع: ${property.type}.
+        السعر: ${property.price} دينار.
+        عدد الغرف: ${property.rooms}.
+        المساحة: ${property.area} متر مربع.
+        ${property.description}
+        هذه بيانات عقارية تجريبية.
+    `;
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "ar-SA";
+    speech.rate = 0.9;
+
+    speechSynthesis.speak(speech);
+
+    message.textContent = "جاري قراءة تفاصيل العقار.";
+}
+
+function addComparison(id) {
+
+    const property = properties.find(item => item.id === id);
+
+    if (comparisonList.some(item => item.id === id)) {
+        message.textContent = "هذا العقار موجود في المقارنة بالفعل.";
+        return;
+    }
+
+    if (comparisonList.length >= 3) {
+        message.textContent = "يمكنك مقارنة 3 عقارات كحد أقصى.";
+        return;
+    }
+
+    comparisonList.push(property);
+    renderComparison();
+}
+
+function renderComparison() {
+
+    const section = document.getElementById("comparison");
+    const content = document.getElementById("comparisonContent");
+
+    section.style.display = comparisonList.length ? "block" : "none";
+
+    content.innerHTML = comparisonList.map(property => `
+        <div style="background:white;padding:15px;margin:10px 0;border-radius:12px">
+            <h3>${property.name}</h3>
+            <p>المدينة: ${property.city}</p>
+            <p>النوع: ${property.type}</p>
+            <p>السعر: ${property.price.toLocaleString("en-US")} دينار</p>
+            <p>الغرف: ${property.rooms}</p>
+            <p>المساحة: ${property.area} م²</p>
+        </div>
+    `).join("");
+}
+
+document.getElementById("searchBtn").addEventListener("click", searchProperties);
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+
+    document.getElementById("city").value = "";
+    document.getElementById("type").value = "";
+    document.getElementById("budget").value = "";
+    document.getElementById("rooms").value = "";
+
+    renderProperties(properties);
+    message.textContent = "تمت إعادة ضبط البحث.";
+});
+
+document.getElementById("clearCompare").addEventListener("click", () => {
+    comparisonList = [];
+    renderComparison();
+});
+
+document.getElementById("voiceBtn").addEventListener("click", () => {
+
+    const Recognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!Recognition) {
+        message.textContent =
+            "البحث الصوتي غير مدعوم في هذا المتصفح. جربي Chrome.";
+        return;
+    }
+
+    const recognition = new Recognition();
+    recognition.lang = "ar-JO";
+    recognition.interimResults = false;
+
+    message.textContent = "أنا أستمع إليك... قولي المدينة أو نوع العقار.";
+
+    recognition.onresult = event => {
+
+        const spoken = event.results[0][0].transcript;
+        const text = spoken.toLowerCase();
+
+        const cities = ["عمان", "إربد", "الزرقاء", "العقبة"];
+        const types = ["شقة", "فيلا", "منزل"];
+
+        const foundCity = cities.find(city => text.includes(city));
+        const foundType = types.find(type => text.includes(type));
+
+        document.getElementById("city").value = foundCity || "";
+        document.getElementById("type").value = foundType || "";
+
+        searchProperties();
+
+        message.textContent = "سمعتك تقول: " + spoken;
+    };
+
+    recognition.onerror = () => {
+        message.textContent = "لم أتمكن من سماعك. تأكدي من إذن الميكروفون.";
+    };
+
+    recognition.start();
+});
+
+renderProperties(properties);
+</script>
+
+<script src="../js/accessibility.js"></script>
+
+</body>
+</html>

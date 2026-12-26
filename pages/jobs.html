@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASEL | العمل والتدريب</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5ff;color:#252344}
+header{background:linear-gradient(120deg,#3720a8,#7045e8);color:white;padding:23px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:26px;font-weight:bold}
+header a{color:white;text-decoration:none}
+.hero{text-align:center;padding:45px 20px;background:linear-gradient(135deg,#e9e5ff,#f8f7ff)}
+.hero h1{color:#3923a8;font-size:32px}
+.container{max-width:1100px;margin:30px auto;padding:0 20px}
+.panel{background:white;padding:22px;border-radius:18px;margin-bottom:22px;box-shadow:0 5px 20px #29206010}
+input,select,button{padding:13px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{background:#5030cf;color:white;border:0;cursor:pointer}
+button:hover{background:#3520a2}
+.search{display:flex;gap:10px;flex-wrap:wrap}
+.search input{flex:1;min-width:180px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.job{background:white;padding:20px;border-radius:18px;box-shadow:0 5px 20px #29206010}
+.job-icon{font-size:38px}
+.job h3{margin-bottom:8px}
+.job p{color:#666;line-height:1.7}
+.tag{display:inline-block;background:#eeeaff;color:#5030cf;padding:7px 12px;border-radius:20px;font-size:13px}
+.job button{width:100%;margin-top:9px}
+.secondary{background:#eee;color:#3520a2}
+#message{color:#5030cf}
+footer{text-align:center;background:#21164f;color:white;padding:25px;margin-top:40px}
+@media(max-width:600px){.search{flex-direction:column}.search input,.search button{width:100%}.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">WASEL 💜</div>
+ <a href="../index.html">العودة للرئيسية ←</a>
+</header>
+
+<section class="hero">
+ <h1>💼 فرص العمل والتدريب للجميع</h1>
+ <p>اكتشف الوظائف والدورات التدريبية التي تناسب مهاراتك واحتياجاتك.</p>
+</section>
+
+<main class="container">
+
+ <section class="panel">
+  <h2>🔎 ابحث عن فرصة مناسبة</h2>
+  <div class="search">
+   <input id="searchInput" placeholder="اكتب المسمى الوظيفي أو المجال">
+   <select id="typeFilter">
+    <option value="الكل">كل الفرص</option>
+    <option value="وظيفة">وظائف</option>
+    <option value="تدريب">تدريب</option>
+   </select>
+   <button onclick="searchJobs()">ابحث</button>
+   <button onclick="voiceSearch()">🎤 ابحث بصوتك</button>
+  </div>
+  <p id="message" aria-live="polite">اكتب ما تبحث عنه أو استخدم الميكروفون.</p>
+ </section>
+
+ <section class="panel">
+  <h3>التخصصات</h3>
+  <div class="categories">
+   <button onclick="filterCategory('الكل')">الكل</button>
+   <button onclick="filterCategory('تقنية')">💻 التقنية</button>
+   <button onclick="filterCategory('إدارة')">📊 الإدارة</button>
+   <button onclick="filterCategory('تعليم')">📚 التعليم</button>
+   <button onclick="filterCategory('تصميم')">🎨 التصميم</button>
+   <button onclick="filterCategory('خدمة العملاء')">🎧 خدمة العملاء</button>
+  </div>
+ </section>
+
+ <h2>✨ الفرص المتاحة للاستكشاف</h2>
+ <p>الفرص التالية بيانات تجريبية لعرض وظائف المنصة، وليست إعلانات توظيف مؤكدة.</p>
+ <section class="jobs" id="jobs" aria-live="polite"></section>
+
+ <section class="panel">
+  <h2>💜 ملفي المهني</h2>
+  <p>اكتب مهاراتك واهتماماتك لتتعرف على الفرص التجريبية المناسبة لك.</p>
+  <input id="skills" placeholder="مثلاً: Excel، Python، التواصل">
+  <button onclick="suggestJobs()">اعثر على فرص تناسب مهاراتي</button>
+  <p id="suggestion" aria-live="polite"></p>
+ </section>
+
+</main>
+
+<footer>WASEL © 2026 | فرص متاحة للجميع 💜</footer>
+
+<script>
+const jobs=[
+{id:1,title:"مساعد محلل بيانات",type:"وظيفة",category:"تقنية",place:"عن بُعد",skills:"Excel، تحليل البيانات",icon:"📊",desc:"فرصة تجريبية للتعرف على تحليل البيانات وإعداد التقارير."},
+{id:2,title:"متدرب برمجة Python",type:"تدريب",category:"تقنية",place:"عن بُعد",skills:"Python، أساسيات البرمجة",icon:"💻",desc:"تدريب تجريبي لتطوير مهارات البرمجة."},
+{id:3,title:"مساعد إداري",type:"وظيفة",category:"إدارة",place:"عمّان",skills:"تنظيم، تواصل، Office",icon:"📁",desc:"مهمة تجريبية في التنظيم وإدارة الأعمال."},
+{id:4,title:"متدرب تصميم جرافيك",type:"تدريب",category:"تصميم",place:"عن بُعد",skills:"Canva، التصميم",icon:"🎨",desc:"تدريب تجريبي على مبادئ التصميم."},
+{id:5,title:"مساعد تعليمي",type:"وظيفة",category:"تعليم",place:"عمّان",skills:"شرح، تواصل",icon:"📚",desc:"فرصة تجريبية لمساعدة المتعلمين."},
+{id:6,title:"ممثل خدمة عملاء",type:"وظيفة",category:"خدمة العملاء",place:"عن بُعد",skills:"التواصل، حل المشكلات",icon:"🎧",desc:"فرصة تجريبية لتقديم الدعم للعملاء."},
+{id:7,title:"متدرب ذكاء أعمال",type:"تدريب",category:"تقنية",place:"عمّان",skills:"Power BI، Excel",icon:"📈",desc:"تدريب تجريبي على لوحات المعلومات وتحليل الأعمال."},
+{id:8,title:"مساعد تسويق",type:"وظيفة",category:"إدارة",place:"عن بُعد",skills:"تسويق، كتابة المحتوى",icon:"📣",desc:"فرصة تجريبية للتعرف على التسويق الرقمي."}
+];
+
+let category="الكل";
+
+function render(list){
+ const area=document.getElementById("jobs");
+ if(!list.length){
+  area.innerHTML="<p>لا توجد نتائج مطابقة. جرب تغيير كلمات البحث.</p>";
+  return;
+ }
+ area.innerHTML=list.map(j=>`
+ <article class="job">
+  <div class="job-icon">${j.icon}</div>
+  <span class="tag">${j.type}</span>
+  <h3>${j.title}</h3>
+  <p>${j.desc}</p>
+  <p>📍 ${j.place}</p>
+  <p>التخصص: ${j.category}</p>
+  <p>المهارات: ${j.skills}</p>
+  <button onclick="details(${j.id})">اقرأ التفاصيل 🔊</button>
+  <button class="secondary" onclick="apply(${j.id})">اهتم بهذه الفرصة</button>
+ </article>`).join("");
+}
+
+function searchJobs(){
+ const term=document.getElementById("searchInput").value.trim().toLowerCase();
+ const type=document.getElementById("typeFilter").value;
+ const result=jobs.filter(j=>
+  (j.title+" "+j.category+" "+j.skills+" "+j.desc+" "+j.place).toLowerCase().includes(term)&&
+  (type==="الكل"||j.type===type)&&
+  (category==="الكل"||j.category===category)
+ );
+ render(result);
+ document.getElementById("message").textContent="عدد النتائج: "+result.length;
+}
+
+function filterCategory(value){
+ category=value;
+ searchJobs();
+}
+
+function details(id){
+ const j=jobs.find(x=>x.id===id);
+ speak(j.title+". "+j.desc+". المكان: "+j.place+". المهارات: "+j.skills);
+}
+
+function apply(id){
+ const j=jobs.find(x=>x.id===id);
+ document.getElementById("message").textContent=
+ "تم حفظ اهتمامك بفرصة: "+j.title+". هذه خطوة تجريبية وليست تقديم طلب توظيف فعلي.";
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("المتصفح لا يدعم القراءة الصوتية.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="ar-JO";
+ speechSynthesis.speak(u);
+}
+
+function voiceSearch(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+  document.getElementById("message").textContent="البحث الصوتي غير مدعوم في هذا المتصفح. جرب Chrome.";
+  return;
+ }
+ const recognition=new SR();
+ recognition.lang="ar-JO";
+ recognition.onstart=()=>document.getElementById("message").textContent="🎤 أستمع إليك...";
+ recognition.onresult=e=>{
+  document.getElementById("searchInput").value=e.results[0][0].transcript;
+  searchJobs();
+ };
+ recognition.onerror=()=>document.getElementById("message").textContent="تأكد من إذن الميكروفون وحاول مجددًا.";
+ recognition.start();
+}
+
+function suggestJobs(){
+ const skills=document.getElementById("skills").value.trim().toLowerCase();
+ if(!skills){
+  document.getElementById("suggestion").textContent="اكتب مهارة واحدة على الأقل أولًا.";
+  return;
+ }
+ const result=jobs.filter(j=>(j.skills+" "+j.title+" "+j.category).toLowerCase().includes(skills));
+ document.getElementById("suggestion").textContent=result.length?
+ "وجدنا "+result.length+" فرصة تجريبية مرتبطة بمهاراتك. تصفح النتائج أعلاه.":
+ "لم نجد تطابقًا مباشرًا. جرب كتابة مهارة مثل Excel أو Python أو التواصل.";
+ if(result.length) render(result);
+}
+
+document.getElementById("searchInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchJobs();
+});
+
+render(jobs);
+</script>
+
+<script src="../js/accessibility.js"></script>
+</body>
+</html>

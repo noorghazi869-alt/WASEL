@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASEL | التواصل والنطق</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box}
+body{background:#f8f7ff}
+.page{max-width:1100px;margin:auto;padding:25px 18px;color:#29264c}
+.hero{background:linear-gradient(135deg,#5143b8,#9464d8);color:white;padding:45px 20px;border-radius:22px;text-align:center;margin:20px 0}
+.hero h1{font-size:32px}
+.hero p{line-height:2}
+.panel{background:white;padding:22px;border-radius:18px;margin:20px 0;box-shadow:0 5px 20px #2221}
+textarea,input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin:8px 0}
+button{border:0;padding:12px 17px;border-radius:11px;background:#5143b8;color:white;cursor:pointer;margin:5px;font-size:15px}
+button.secondary{background:#eae7ff;color:#393080}
+.phrases{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.phrase{background:#f2efff;color:#393080;padding:20px 10px;border-radius:14px;text-align:center;font-size:17px;cursor:pointer;border:2px solid transparent}
+.phrase:focus,.phrase:hover{border-color:#5143b8}
+.phrase span{display:block;font-size:28px;margin-bottom:8px}
+#status{color:#5143b8;font-weight:bold;margin:10px}
+.note{background:#fff5df;padding:15px;border-radius:12px;line-height:1.9}
+@media(max-width:600px){.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+
+<header style="padding:20px;display:flex;justify-content:space-between;align-items:center">
+<h2 style="color:#5143b8">WASEL 💜</h2>
+<a href="../index.html" style="color:#5143b8;text-decoration:none">الرئيسية ←</a>
+</header>
+
+<main class="page">
+
+<section class="hero">
+<h1>التواصل والنطق 🗣️</h1>
+<p>صوتك مهم، وتواصلك حقك. واصل يساعدك على التعبير عن احتياجاتك باستخدام النصوص والأصوات والعبارات الجاهزة.</p>
+</section>
+
+<section class="panel">
+<h2>💬 حوّل النص إلى كلام</h2>
+<p>اكتب ما تريد قوله، ودع المنصة تنطقه بصوت واضح.</p>
+<textarea id="speechText" rows="4" placeholder="اكتب رسالتك هنا..."></textarea>
+
+<label>اختيار اللغة</label>
+<select id="speechLang">
+<option value="ar">العربية</option>
+<option value="en">English</option>
+</select>
+
+<button onclick="speakText()">🔊 تحدث</button>
+<button class="secondary" onclick="stopSpeech()">⏹ إيقاف الصوت</button>
+<p id="status">جاهز للتواصل</p>
+</section>
+
+<section class="panel">
+<h2>⚡ عبارات جاهزة للتواصل</h2>
+<p>اضغط على أي عبارة حتى يتم نطقها مباشرة.</p>
+
+<div class="phrases">
+<button class="phrase" onclick="sayPhrase('أحتاج إلى المساعدة')"><span>🆘</span>أحتاج مساعدة</button>
+<button class="phrase" onclick="sayPhrase('أنا بخير')"><span>😊</span>أنا بخير</button>
+<button class="phrase" onclick="sayPhrase('أريد الماء')"><span>💧</span>أريد ماء</button>
+<button class="phrase" onclick="sayPhrase('أشعر بالتعب')"><span>😴</span>أشعر بالتعب</button>
+<button class="phrase" onclick="sayPhrase('أريد الذهاب إلى المنزل')"><span>🏠</span>أريد المنزل</button>
+<button class="phrase" onclick="sayPhrase('لا أفهم، أرجو التوضيح')"><span>❓</span>لا أفهم</button>
+<button class="phrase" onclick="sayPhrase('شكراً لك')"><span>💜</span>شكراً</button>
+<button class="phrase" onclick="sayPhrase('أحتاج إلى طبيب')"><span>🩺</span>أحتاج طبيباً</button>
+<button class="phrase" onclick="sayPhrase('نعم')"><span>👍</span>نعم</button>
+<button class="phrase" onclick="sayPhrase('لا')"><span>👎</span>لا</button>
+<button class="phrase" onclick="sayPhrase('أريد استراحة')"><span>☕</span>أريد استراحة</button>
+<button class="phrase" onclick="sayPhrase('من فضلك انتظر')"><span>✋</span>انتظر من فضلك</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>✍️ أنشئ رسالتك الخاصة</h2>
+<p>اكتب عبارة واحفظها لاستخدامها بسهولة.</p>
+<input id="customPhrase" placeholder="اكتب عبارتك هنا">
+<button onclick="savePhrase()">⭐ حفظ العبارة</button>
+<div id="savedPhrases" class="phrases"></div>
+</section>
+
+<section class="note">
+<strong>💡 كيف يساعد WASEL؟</strong>
+<p>تساعد هذه الأدوات الأشخاص الذين يواجهون صعوبة في النطق على التعبير عن احتياجاتهم، والتواصل مع الآخرين بطريقة تناسبهم.</p>
+</section>
+
+</main>
+
+<script>
+function speakText(){
+const text=document.getElementById("speechText").value.trim();
+if(!text){alert("اكتب النص أولاً");return;}
+const utterance=new SpeechSynthesisUtterance(text);
+utterance.lang=document.getElementById("speechLang").value==="ar"?"ar-SA":"en-US";
+speechSynthesis.cancel();
+speechSynthesis.speak(utterance);
+document.getElementById("status").textContent="جاري نطق الرسالة 🔊";
+utterance.onend=()=>document.getElementById("status").textContent="انتهى نطق الرسالة";
+}
+
+function sayPhrase(text){
+document.getElementById("speechText").value=text;
+speakText();
+}
+
+function stopSpeech(){
+speechSynthesis.cancel();
+document.getElementById("status").textContent="تم إيقاف الصوت";
+}
+
+function savePhrase(){
+const input=document.getElementById("customPhrase");
+const text=input.value.trim();
+if(!text){alert("اكتب العبارة أولاً");return;}
+let phrases=JSON.parse(localStorage.getItem("waselSpeechPhrases")||"[]");
+phrases.push(text);
+localStorage.setItem("waselSpeechPhrases",JSON.stringify(phrases));
+input.value="";
+renderSaved();
+}
+
+function renderSaved(){
+const phrases=JSON.parse(localStorage.getItem("waselSpeechPhrases")||"[]");
+const container=document.getElementById("savedPhrases");
+container.innerHTML="";
+phrases.forEach((phrase,index)=>{
+const box=document.createElement("div");
+box.className="phrase";
+const title=document.createElement("div");
+title.textContent=phrase;
+const speak=document.createElement("button");
+speak.textContent="🔊 نطق";
+speak.onclick=()=>sayPhrase(phrase);
+const remove=document.createElement("button");
+remove.textContent="حذف";
+remove.className="secondary";
+remove.onclick=()=>{
+phrases.splice(index,1);
+localStorage.setItem("waselSpeechPhrases",JSON.stringify(phrases));
+renderSaved();
+};
+box.append(title,speak,remove);
+container.appendChild(box);
+});
+}
+renderSaved();
+</script>
+
+<script src="../js/accessibility.js"></script>
+</body>
+</html>

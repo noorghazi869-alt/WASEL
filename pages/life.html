@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASEL | واصل للحياة</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f6f7ff;
+            color: #202344;
+        }
+
+        .life-header {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            box-shadow: 0 3px 20px #20234410;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #6554d9;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #6554d9;
+            font-weight: bold;
+        }
+
+        .hero {
+            padding: 75px 8% 55px;
+            text-align: center;
+            background: linear-gradient(135deg, #5546c8, #8875f4);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            margin: 0 0 18px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.9;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .services {
+            padding: 55px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #777891;
+            line-height: 1.8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .life-card {
+            background: white;
+            padding: 28px 23px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px #29235b0c;
+            border: 1px solid #eeeeF8;
+            transition: 0.3s;
+        }
+
+        .life-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px #5546c825;
+        }
+
+        .life-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: #eeeaff;
+            font-size: 29px;
+            margin-bottom: 18px;
+        }
+
+        .life-card h3 {
+            font-size: 21px;
+            margin: 0 0 12px;
+        }
+
+        .life-card p {
+            color: #777891;
+            line-height: 1.8;
+            min-height: 65px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 11px 19px;
+            border-radius: 12px;
+            background: #6554d9;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .explore-btn:hover {
+            background: #4938bd;
+        }
+
+        .access-note {
+            margin: 15px 8% 55px;
+            padding: 28px;
+            text-align: center;
+            border-radius: 20px;
+            background: #ebe8ff;
+            line-height: 2;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #242044;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .life-header {
+                padding: 20px 5%;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            .services {
+                padding: 40px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="life-header">
+        <div class="logo">WASEL.</div>
+        <a href="../index.html" class="back-link">← الصفحة الرئيسية</a>
+    </header>
+
+    <section class="hero">
+        <h1>حياتك أسهل مع واصل 💜</h1>
+        <p>
+            اكتشف عالمًا من الخدمات التي تساعدك على إنجاز احتياجاتك اليومية
+            باستقلالية وسهولة، مع تجربة مصممة لتناسب الجميع.
+        </p>
+    </section>
+
+    <main class="services">
+
+        <div class="section-title">
+            <h2>ماذا تريد أن تنجز اليوم؟</h2>
+            <p>اختر المجال الذي تحتاجه، ودع واصل يساعدك في الوصول إلى هدفك.</p>
+        </div>
+
+        <div class="services-grid">
+
+            <article class="life-card">
+                <div class="life-icon">🏡</div>
+                <h3>العقارات والمنازل</h3>
+                <p>ابحث عن منزل مناسب، واستكشف العقارات وتفاصيلها بطريقة سهلة.</p>
+                <a href="real-estate.html" class="explore-btn">اكتشف المزيد ←</a>
+            </article>
+
+            <article class="life-card">
+                <div class="life-icon">🚗</div>
+                <h3>السيارات والتنقل</h3>
+                <p>استكشف السيارات وخيارات التنقل التي تناسب احتياجاتك.</p>
+                <a href="cars.html" class="explore-btn">اكتشف المزيد ←</a>
+            </article>
+
+            <article class="life-card">
+                <div class="life-icon">🛍️</div>
+                <h3>التسوق</h3>
+                <p>تصفح المنتجات وقارن الخيارات والأسعار بسهولة.</p>
+                <a href="shopping.html" class="explore-btn">اكتشف المزيد ←</a>
+            </article>
+
+            <article class="life-card">
+                <div class="life-icon">💼</div>
+                <h3>العمل والوظائف</h3>
+                <p>اكتشف فرص العمل والتدريب والوظائف المناسبة لمهاراتك.</p>
+                <a href="jobs.html" class="explore-btn">اكتشف المزيد ←</a>
+            </article>
+
+            <article class="life-card">
+                <div class="life-icon">🎓</div>
+                <h3>التعليم والتدريب</h3>
+                <p>تعلم مهارات جديدة وابحث عن الدورات والفرص التعليمية.</p>
+                <a href="education.html" class="explore-btn">اكتشف المزيد ←</a>
+            </article>
+
+            <article class="life-card">
+                <div class="life-icon">🩺</div>
+                <h3>الصحة والرعاية</h3>
+                <p>اعثر على الخدمات الصحية ومعلومات المراكز ومواعيدها.</p>
+                <a href="health.html" class="explore-btn">اكتشف المزيد ←</a>
+            </article>
+
+            <article class="life-card">
+                <div class="life-icon">🏛️</div>
+                <h3>الخدمات الحكومية</h3>
+                <p>الوصول إلى المعلومات والخدمات الحكومية والإجراءات المطلوبة.</p>
+                <a href="government.html" class="explore-btn">اكتشف المزيد ←</a>
+            </article>
+
+            <article class="life-card">
+                <div class="life-icon">✨</div>
+                <h3>الخدمات اليومية</h3>
+                <p>اكتشف خدمات الصيانة والتوصيل والمساعدة في احتياجاتك اليومية.</p>
+                <a href="daily-services.html" class="explore-btn">اكتشف المزيد ←</a>
+            </article>
+
+        </div>
+    </main>
+
+    <section class="access-note">
+        <h2>💜 واصل للجميع</h2>
+        <p>
+            سواء كنت تستخدم قارئ الشاشة، أو تحتاج إلى تحويل الكلام إلى نص،
+            أو تفضل واجهة مبسطة، نعمل على جعل الخدمات أكثر سهولة ووصولًا للجميع.
+        </p>
+    </section>
+
+    <footer>
+        WASEL © 2026 — التكنولوجيا للجميع، والحياة أسهل للجميع.
+    </footer>
+   <script src="../js/accessibility.js"></script> 
+
+</body>
+</html>

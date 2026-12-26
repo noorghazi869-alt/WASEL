@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASEL | السيارات والتنقل</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f6ff;
+ color:#252344;
+}
+header{
+ background:white;
+ padding:20px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ box-shadow:0 3px 15px #00000010;
+}
+.logo{font-size:25px;font-weight:bold;color:#5735d5}
+header a{color:#5735d5;text-decoration:none}
+.hero{
+ background:linear-gradient(120deg,#3920a9,#7651e9);
+ color:white;
+ text-align:center;
+ padding:65px 20px;
+}
+.hero h1{font-size:36px;margin:0 0 15px}
+.hero p{line-height:1.9}
+.container{max-width:1200px;margin:35px auto;padding:0 18px}
+.panel{
+ background:white;padding:24px;border-radius:20px;
+ box-shadow:0 5px 25px #25234410;margin-bottom:25px;
+}
+h2{color:#4931bd}
+.filters{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:14px;
+}
+input,select,button{
+ font:inherit;padding:13px;border-radius:10px;
+ border:1px solid #ddd;width:100%;
+}
+button{
+ background:#5635d5;color:white;border:0;
+ cursor:pointer;font-weight:bold;
+}
+button:hover{background:#3920a9}
+.secondary{background:#eeeaff;color:#4931bd}
+.results{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:20px;
+}
+.car{
+ background:white;border-radius:18px;overflow:hidden;
+ box-shadow:0 5px 20px #0000000d;
+}
+.car img{width:100%;height:175px;object-fit:cover}
+.car-content{padding:18px}
+.car h3{margin:5px 0 12px}
+.price{font-size:22px;color:#5635d5;font-weight:bold}
+.details{color:#666;line-height:2;font-size:14px}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{flex:1;font-size:13px}
+.empty{text-align:center;padding:35px;color:#777}
+#message{color:#4931bd;margin-top:12px;line-height:1.8}
+.compare-row{display:flex;gap:12px;flex-wrap:wrap}
+.compare-row>*{flex:1;min-width:180px}
+footer{
+ background:#21134d;color:white;text-align:center;padding:25px;margin-top:50px
+}
+@media(max-width:600px){
+ .hero h1{font-size:27px}
+ header{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">WASEL 💜</div>
+ <a href="../index.html">← العودة للصفحة الرئيسية</a>
+</header>
+
+<section class="hero">
+ <h1>🚗 عالم السيارات والتنقل</h1>
+ <p>اكتشف السيارة المناسبة لك بسهولة واستقلالية.</p>
+ <p>ابحث، قارن، واستمع إلى تفاصيل السيارات بمساعدة واصل.</p>
+</section>
+
+<main class="container">
+
+<section class="panel">
+ <h2>🔎 ابحث عن سيارتك</h2>
+ <div class="filters">
+  <input id="search" placeholder="اكتب اسم السيارة أو الماركة">
+  <select id="type">
+   <option value="">كل أنواع السيارات</option>
+   <option value="سيدان">سيدان</option>
+   <option value="SUV">SUV</option>
+   <option value="كهربائية">كهربائية</option>
+  </select>
+  <select id="year">
+   <option value="">كل السنوات</option>
+   <option value="2025">2025 فما فوق</option>
+   <option value="2023">2023 فما فوق</option>
+   <option value="2020">2020 فما فوق</option>
+  </select>
+  <input id="maxPrice" type="number" placeholder="أعلى سعر بالدينار">
+ </div>
+ <br>
+ <button onclick="searchCars()">ابحث عن السيارات</button>
+ <button class="secondary" onclick="resetFilters()" style="margin-top:10px">إعادة ضبط البحث</button>
+ <button class="secondary" onclick="voiceSearch()" style="margin-top:10px">🎤 ابحث بصوتك</button>
+ <p id="message" aria-live="polite">أهلاً بك! اكتب مواصفات السيارة التي تبحث عنها.</p>
+</section>
+
+<section class="panel">
+ <h2>🚘 السيارات المتاحة للاستكشاف</h2>
+ <p style="color:#777">هذه بيانات تجريبية لعرض طريقة عمل المنصة، وليست إعلانات بيع مؤكدة.</p>
+ <div class="results" id="results"></div>
+</section>
+
+<section class="panel">
+ <h2>⚖️ قارن بين السيارات</h2>
+ <p>اختر سيارتين لمقارنة السعر والنوع وسنة الصنع.</p>
+ <div class="compare-row">
+  <select id="compare1"></select>
+  <select id="compare2"></select>
+ </div>
+ <br>
+ <button onclick="compareCars()">قارن الآن</button>
+ <div id="comparison" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+ <h2>💜 مساعد واصل</h2>
+ <p>يمكنك الاستماع إلى تفاصيل السيارات أو استخدام صوتك للبحث.</p>
+ <button onclick="readPage()">🔊 اقرأ السيارات المعروضة بصوت مسموع</button>
+ <button class="secondary" onclick="speechSynthesis.cancel()" style="margin-top:10px">إيقاف القراءة</button>
+</section>
+
+</main>
+
+<footer>
+ WASEL © 2026 — التكنولوجيا للجميع، بلا حدود 💜
+</footer>
+
+<script>
+const cars=[
+ {
+ id:1,name:"Toyota Corolla",arabic:"تويوتا كورولا",
+ type:"سيدان",year:2024,price:18500,
+ fuel:"بنزين",description:"سيارة اقتصادية مناسبة للاستخدام اليومي.",
+ image:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=700"
+ },
+ {
+ id:2,name:"Hyundai Tucson",arabic:"هيونداي توسان",
+ type:"SUV",year:2023,price:24500,
+ fuel:"بنزين",description:"سيارة عائلية بمساحة واسعة وراحة جيدة.",
+ image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700"
+ },
+ {
+ id:3,name:"Tesla Model 3",arabic:"تسلا موديل 3",
+ type:"كهربائية",year:2025,price:32000,
+ fuel:"كهرباء",description:"سيارة كهربائية بتقنيات قيادة حديثة.",
+ image:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700"
+ },
+ {
+ id:4,name:"Kia Sportage",arabic:"كيا سبورتاج",
+ type:"SUV",year:2022,price:21000,
+ fuel:"بنزين",description:"سيارة متعددة الاستخدامات مناسبة للعائلة.",
+ image:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=700"
+ },
+ {
+ id:5,name:"Mercedes C-Class",arabic:"مرسيدس C",
+ type:"سيدان",year:2024,price:39000,
+ fuel:"بنزين",description:"سيارة سيدان بتصميم أنيق وتجهيزات مريحة.",
+ image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=700"
+ },
+ {
+ id:6,name:"Nissan Leaf",arabic:"نيسان ليف",
+ type:"كهربائية",year:2023,price:16000,
+ fuel:"كهرباء",description:"سيارة كهربائية مناسبة للتنقل داخل المدينة.",
+ image:"https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=700"
+ }
+];
+
+let visibleCars=[...cars];
+
+function renderCars(list){
+ const results=document.getElementById("results");
+ results.innerHTML="";
+
+ if(!list.length){
+  results.innerHTML='<div class="empty">لم نجد سيارات تطابق بحثك. جرب تغيير الخيارات.</div>';
+  return;
+ }
+
+ list.forEach(car=>{
+  const card=document.createElement("article");
+  card.className="car";
+  card.innerHTML=`
+   <img src="${car.image}" alt="${car.arabic}" loading="lazy">
+   <div class="car-content">
+    <h3>${car.arabic}</h3>
+    <div class="price">${car.price.toLocaleString("en-US")} دينار</div>
+    <div class="details">
+     النوع: ${car.type}<br>
+     سنة الصنع: ${car.year}<br>
+     الوقود: ${car.fuel}<br>
+     ${car.description}
+    </div>
+    <div class="actions">
+     <button onclick="readCar(${car.id})">🔊 استمع</button>
+     <button class="secondary" onclick="showDetails(${car.id})">التفاصيل</button>
+    </div>
+   </div>`;
+  results.appendChild(card);
+ });
+}
+
+function searchCars(){
+ const query=document.getElementById("search").value.trim().toLowerCase();
+ const type=document.getElementById("type").value;
+ const year=Number(document.getElementById("year").value)||0;
+ const max=Number(document.getElementById("maxPrice").value)||Infinity;
+
+ visibleCars=cars.filter(car=>
+  (car.name.toLowerCase().includes(query)||car.arabic.includes(query)||query==="")&&
+  (!type||car.type===type)&&
+  (!year||car.year>=year)&&
+  car.price<=max
+ );
+
+ renderCars(visibleCars);
+ document.getElementById("message").textContent=
+  "وجدنا "+visibleCars.length+" سيارة مطابقة لبحثك.";
+}
+
+function resetFilters(){
+ document.getElementById("search").value="";
+ document.getElementById("type").value="";
+ document.getElementById("year").value="";
+ document.getElementById("maxPrice").value="";
+ visibleCars=[...cars];
+ renderCars(visibleCars);
+ document.getElementById("message").textContent="تمت إعادة ضبط البحث.";
+}
+
+function readCar(id){
+ const car=cars.find(c=>c.id===id);
+ speak(`${car.arabic}. السعر ${car.price} دينار. سنة الصنع ${car.year}. ${car.description}`);
+}
+
+function showDetails(id){
+ const car=cars.find(c=>c.id===id);
+ speak(`تفاصيل ${car.arabic}. النوع ${car.type}. سنة الصنع ${car.year}. الوقود ${car.fuel}. السعر ${car.price} دينار. ${car.description}`);
+ document.getElementById("message").textContent=
+  `اخترت ${car.arabic} — ${car.description}`;
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("المتصفح لا يدعم القراءة الصوتية.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="ar-JO";
+ utterance.rate=0.9;
+ speechSynthesis.speak(utterance);
+}
+
+function readPage(){
+ speak("السيارات المعروضة: "+visibleCars.map(c=>
+  `${c.arabic} بسعر ${c.price} دينار، سنة ${c.year}`
+ ).join(". "));
+}
+
+function voiceSearch(){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){
+  document.getElementById("message").textContent=
+   "التعرف على الصوت غير مدعوم في هذا المتصفح. جرب Chrome.";
+  return;
+ }
+
+ const recognition=new Recognition();
+ recognition.lang="ar-JO";
+ recognition.interimResults=false;
+ document.getElementById("message").textContent="أنا أستمع إليك الآن...";
+ recognition.onresult=e=>{
+  document.getElementById("search").value=e.results[0][0].transcript;
+  searchCars();
+ };
+ recognition.onerror=()=>{
+  document.getElementById("message").textContent="لم أتمكن من سماعك. تأكد من إذن الميكروفون.";
+ };
+ recognition.start();
+}
+
+function setupComparison(){
+ const options=cars.map(c=>
+  `<option value="${c.id}">${c.arabic}</option>`
+ ).join("");
+ document.getElementById("compare1").innerHTML=options;
+ document.getElementById("compare2").innerHTML=options;
+ document.getElementById("compare2").selectedIndex=1;
+}
+
+function compareCars(){
+ const a=cars.find(c=>c.id===Number(document.getElementById("compare1").value));
+ const b=cars.find(c=>c.id===Number(document.getElementById("compare2").value));
+
+ if(a.id===b.id){
+  document.getElementById("comparison").textContent="اختر سيارتين مختلفتين للمقارنة.";
+  return;
+ }
+
+ document.getElementById("comparison").innerHTML=`
+ <h3>نتيجة المقارنة</h3>
+ <p><b>${a.arabic}</b> — ${a.price.toLocaleString("en-US")} دينار، ${a.year}، ${a.type}</p>
+ <p><b>${b.arabic}</b> — ${b.price.toLocaleString("en-US")} دينار، ${b.year}، ${b.type}</p>
+ <p>فرق السعر: ${Math.abs(a.price-b.price).toLocaleString("en-US")} دينار.</p>
+ <button onclick="speak('مقارنة بين ${a.arabic} و${b.arabic}. سعر الأولى ${a.price} دينار وسعر الثانية ${b.price} دينار.')">🔊 استمع للمقارنة</button>`;
+}
+
+renderCars(cars);
+setupComparison();
+</script>
+
+<script src="../js/accessibility.js"></script>
+</body>
+</html>

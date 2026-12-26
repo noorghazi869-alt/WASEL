@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASEL | التسوق الذكي</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f5ff;
+ color:#252344;
+}
+header{
+ background:linear-gradient(120deg,#3720a8,#7045e8);
+ color:white;
+ padding:25px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.logo{font-size:27px;font-weight:bold}
+header a{color:white;text-decoration:none}
+.hero{
+ padding:45px 7%;
+ text-align:center;
+ background:linear-gradient(135deg,#e9e5ff,#f8f7ff);
+}
+.hero h1{font-size:34px;color:#3923a8}
+.hero p{color:#666}
+.container{max-width:1200px;margin:30px auto;padding:0 20px}
+.search-box,.filters,.cart{
+ background:white;
+ padding:22px;
+ border-radius:18px;
+ margin-bottom:20px;
+ box-shadow:0 5px 20px #29206010;
+}
+input,select,button{
+ padding:13px;
+ border:1px solid #ddd;
+ border-radius:10px;
+ font-size:15px;
+}
+input,select{max-width:100%}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+.search-row input{flex:1;min-width:180px}
+button{
+ background:#5030cf;
+ color:white;
+ border:0;
+ cursor:pointer;
+}
+button:hover{background:#3520a2}
+.secondary{background:#eee;color:#34238e}
+.categories{
+ display:flex;gap:10px;flex-wrap:wrap;margin:15px 0
+}
+.categories button{border-radius:30px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.product{
+ background:white;
+ border-radius:18px;
+ padding:18px;
+ box-shadow:0 5px 20px #29206010;
+}
+.product .picture{
+ height:125px;
+ background:#f0edff;
+ border-radius:13px;
+ display:grid;
+ place-items:center;
+ font-size:55px;
+ margin-bottom:15px;
+}
+.product h3{margin:8px 0}
+.price{color:#5030cf;font-size:20px;font-weight:bold}
+.product p{color:#777;font-size:14px}
+.product button{width:100%;margin-top:8px}
+.cart{margin-top:25px}
+.cart-item{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:10px 0;
+ border-bottom:1px solid #eee;
+}
+#message{color:#5030cf;margin-top:12px}
+footer{text-align:center;padding:25px;background:#21164f;color:white;margin-top:40px}
+@media(max-width:600px){
+ .hero h1{font-size:26px}
+ .search-row{flex-direction:column}
+ .search-row input,.search-row button{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">WASEL 💜</div>
+ <a href="../index.html">العودة إلى الصفحة الرئيسية ←</a>
+</header>
+
+<section class="hero">
+ <h1>🛍️ التسوق الذكي للجميع</h1>
+ <p>اكتشف المنتجات، قارن الأسعار، وتسوق بسهولة بالطريقة التي تناسبك.</p>
+</section>
+
+<main class="container">
+
+ <section class="search-box">
+  <h2>🔎 ابحث عن المنتج الذي تريده</h2>
+  <div class="search-row">
+   <input id="searchInput" placeholder="مثلاً: هاتف، حقيبة، كرسي...">
+   <button onclick="searchProducts()">ابحث الآن</button>
+   <button onclick="voiceSearch()">🎤 ابحث بصوتك</button>
+  </div>
+  <p id="message" aria-live="polite">يمكنك الكتابة أو استخدام البحث الصوتي.</p>
+ </section>
+
+ <section class="filters">
+  <h3>التصنيفات</h3>
+  <div class="categories">
+   <button onclick="filterCategory('الكل')">الكل</button>
+   <button onclick="filterCategory('إلكترونيات')">📱 إلكترونيات</button>
+   <button onclick="filterCategory('ملابس')">👕 ملابس</button>
+   <button onclick="filterCategory('منزل')">🏠 المنزل</button>
+   <button onclick="filterCategory('كتب')">📚 كتب</button>
+   <button onclick="filterCategory('مستلزمات')">🛒 مستلزمات</button>
+  </div>
+
+  <label for="maxPrice">أقصى سعر بالدينار الأردني:</label>
+  <input id="maxPrice" type="number" min="0" placeholder="مثلاً 100">
+  <button onclick="searchProducts()">تطبيق السعر</button>
+  <button class="secondary" onclick="resetFilters()">إعادة ضبط</button>
+ </section>
+
+ <h2>✨ المنتجات المتاحة للاستكشاف</h2>
+ <p>هذه منتجات تجريبية لعرض طريقة عمل المنصة، وليست عروض بيع حقيقية.</p>
+
+ <section class="products" id="products" aria-live="polite"></section>
+
+ <section class="cart">
+  <h2>🛒 سلة التسوق</h2>
+  <div id="cartItems">السلة فارغة حاليًا.</div>
+  <h3 id="total">المجموع: 0 دينار</h3>
+  <button class="secondary" onclick="clearCart()">إفراغ السلة</button>
+ </section>
+
+</main>
+
+<footer>
+ WASEL © 2026 | التكنولوجيا للجميع، بلا حدود 💜
+</footer>
+
+<script>
+const products = [
+ {id:1,name:"هاتف ذكي",category:"إلكترونيات",price:180,icon:"📱",desc:"هاتف ذكي للاستخدام اليومي."},
+ {id:2,name:"سماعات لاسلكية",category:"إلكترونيات",price:25,icon:"🎧",desc:"سماعات للاستماع والمكالمات."},
+ {id:3,name:"حاسوب محمول",category:"إلكترونيات",price:450,icon:"💻",desc:"حاسوب للدراسة والعمل."},
+ {id:4,name:"قميص قطني",category:"ملابس",price:12,icon:"👕",desc:"قميص مريح للاستخدام اليومي."},
+ {id:5,name:"حقيبة",category:"ملابس",price:20,icon:"🎒",desc:"حقيبة عملية ومتعددة الاستخدام."},
+ {id:6,name:"كرسي مريح",category:"منزل",price:65,icon:"🪑",desc:"كرسي للجلوس براحة."},
+ {id:7,name:"مصباح مكتبي",category:"منزل",price:15,icon:"💡",desc:"مصباح مناسب للدراسة والقراءة."},
+ {id:8,name:"كتاب تعليمي",category:"كتب",price:10,icon:"📚",desc:"كتاب للتعلم وتطوير المهارات."},
+ {id:9,name:"دفتر ملاحظات",category:"كتب",price:3,icon:"📓",desc:"دفتر لتدوين الملاحظات."},
+ {id:10,name:"زجاجة ماء",category:"مستلزمات",price:5,icon:"🥤",desc:"زجاجة ماء قابلة لإعادة الاستخدام."}
+];
+
+let currentCategory = "الكل";
+let cart = [];
+
+function renderProducts(list){
+ const area = document.getElementById("products");
+
+ if(list.length === 0){
+  area.innerHTML = "<p>لم نعثر على منتجات مطابقة. جرب تغيير البحث أو السعر.</p>";
+  return;
+ }
+
+ area.innerHTML = list.map(p => `
+  <article class="product">
+   <div class="picture" aria-hidden="true">${p.icon}</div>
+   <h3>${p.name}</h3>
+   <p>${p.desc}</p>
+   <p>التصنيف: ${p.category}</p>
+   <div class="price">${p.price} دينار</div>
+   <button onclick="addToCart(${p.id})">أضف إلى السلة</button>
+   <button class="secondary" onclick="readProduct(${p.id})">🔊 استمع للتفاصيل</button>
+  </article>
+ `).join("");
+}
+
+function searchProducts(){
+ const term = document.getElementById("searchInput").value.trim().toLowerCase();
+ const max = document.getElementById("maxPrice").value;
+
+ const result = products.filter(p => {
+  const matchesText = (p.name + " " + p.category + " " + p.desc).toLowerCase().includes(term);
+  const matchesCategory = currentCategory === "الكل" || p.category === currentCategory;
+  const matchesPrice = max === "" || p.price <= Number(max);
+  return matchesText && matchesCategory && matchesPrice;
+ });
+
+ renderProducts(result);
+ document.getElementById("message").textContent = "عدد النتائج: " + result.length;
+}
+
+function filterCategory(category){
+ currentCategory = category;
+ searchProducts();
+}
+
+function resetFilters(){
+ currentCategory = "الكل";
+ document.getElementById("searchInput").value = "";
+ document.getElementById("maxPrice").value = "";
+ searchProducts();
+}
+
+function addToCart(id){
+ const product = products.find(p => p.id === id);
+ cart.push(product);
+ renderCart();
+ document.getElementById("message").textContent = "تمت إضافة " + product.name + " إلى السلة.";
+}
+
+function renderCart(){
+ const area = document.getElementById("cartItems");
+
+ if(cart.length === 0){
+  area.textContent = "السلة فارغة حاليًا.";
+ }else{
+  area.innerHTML = cart.map((p,i) => `
+   <div class="cart-item">
+    <span>${p.icon} ${p.name} - ${p.price} دينار</span>
+    <button onclick="removeItem(${i})">حذف</button>
+   </div>
+  `).join("");
+ }
+
+ const total = cart.reduce((sum,p) => sum + p.price,0);
+ document.getElementById("total").textContent = "المجموع: " + total + " دينار";
+}
+
+function removeItem(index){
+ cart.splice(index,1);
+ renderCart();
+}
+
+function clearCart(){
+ cart = [];
+ renderCart();
+}
+
+function readProduct(id){
+ const p = products.find(item => item.id === id);
+ speak(p.name + ". " + p.desc + ". السعر " + p.price + " دينار أردني.");
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("المتصفح لا يدعم القراءة الصوتية.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.lang = "ar-JO";
+ speechSynthesis.speak(utterance);
+}
+
+function voiceSearch(){
+ const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  document.getElementById("message").textContent = "البحث الصوتي غير مدعوم في هذا المتصفح. جرب Chrome.";
+  return;
+ }
+
+ const recognition = new SpeechRecognition();
+ recognition.lang = "ar-JO";
+ recognition.interimResults = false;
+
+ document.getElementById("message").textContent = "🎤 أستمع إليك الآن...";
+
+ recognition.onresult = function(event){
+  document.getElementById("searchInput").value = event.results[0][0].transcript;
+  searchProducts();
+ };
+
+ recognition.onerror = function(){
+  document.getElementById("message").textContent = "لم أتمكن من سماعك. تأكد من إذن الميكروفون.";
+ };
+
+ recognition.start();
+}
+
+document.getElementById("searchInput").addEventListener("keydown",function(event){
+ if(event.key === "Enter") searchProducts();
+});
+
+renderProducts(products);
+renderCart();
+</script>
+
+<script src="../js/accessibility.js"></script>
+</body>
+</html>

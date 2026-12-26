@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASEL | الخدمات الحكومية</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.gov-page {
+    max-width:1200px;
+    margin:auto;
+    padding:25px 20px;
+    color:#29264c;
+}
+.gov-hero {
+    background:linear-gradient(135deg,#243b78,#6752c8);
+    color:white;
+    padding:55px 25px;
+    border-radius:25px;
+    text-align:center;
+    margin:25px 0;
+}
+.gov-hero h1 {font-size:35px;}
+.gov-hero p {font-size:17px;line-height:2;}
+.gov-search {
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:12px;
+    margin:25px 0;
+}
+.gov-search input,.gov-search select {
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-size:15px;
+    background:white;
+}
+.gov-buttons {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:20px 0;
+}
+.gov-buttons button {
+    border:0;
+    background:#5143b8;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    cursor:pointer;
+}
+.gov-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:25px;
+}
+.gov-card {
+    background:white;
+    padding:23px;
+    border-radius:18px;
+    border:1px solid #eee;
+    box-shadow:0 5px 20px #22222210;
+}
+.gov-icon {font-size:38px;}
+.gov-card h3 {color:#393080;}
+.gov-card p {line-height:1.9;color:#666;}
+.gov-tag {
+    display:inline-block;
+    background:#efedff;
+    color:#5143b8;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    margin:5px 0;
+}
+.gov-card button {
+    background:#5143b8;
+    color:white;
+    border:0;
+    padding:10px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    margin:5px 2px;
+}
+.gov-details {
+    display:none;
+    background:#f5f3ff;
+    padding:13px;
+    border-radius:12px;
+    line-height:1.9;
+    margin-top:12px;
+}
+.gov-info {
+    background:#eef5ff;
+    padding:22px;
+    border-radius:16px;
+    margin:30px 0;
+    line-height:2;
+}
+.gov-warning {
+    background:#fff6e6;
+    padding:18px;
+    border-radius:14px;
+    line-height:2;
+    margin:20px 0;
+}
+#govEmpty {display:none;text-align:center;padding:30px;}
+@media(max-width:600px) {
+    .gov-hero h1 {font-size:27px;}
+    .gov-search {grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header style="padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <h2 style="color:#5143b8;">WASEL 💜</h2>
+    <a href="../index.html" style="color:#5143b8;text-decoration:none;">العودة للرئيسية ←</a>
+</header>
+
+<main class="gov-page">
+
+<section class="gov-hero">
+    <h1>الخدمات الحكومية 🏛️</h1>
+    <p>
+        الوصول إلى المعلومات والخدمات الحكومية أصبح أسهل.
+        اكتشف الخدمات، تعرّف على خطواتها، واستخدم أدوات الوصول
+        بالطريقة التي تناسبك.
+    </p>
+</section>
+
+<h2>اكتشف الخدمات الحكومية</h2>
+<p>ابحث عن الخدمة التي تريد معرفة المزيد عنها.</p>
+
+<div class="gov-search">
+    <input id="govSearch" type="text" placeholder="🔍 ابحث عن خدمة حكومية...">
+
+    <select id="govCategory">
+        <option value="all">جميع التصنيفات</option>
+        <option value="وثائق">الوثائق الرسمية</option>
+        <option value="إقامة">الإقامة والسفر</option>
+        <option value="مركبات">المركبات والنقل</option>
+        <option value="دفع">الدفع والاستعلامات</option>
+        <option value="مواطن">خدمات المواطنين</option>
+    </select>
+</div>
+
+<div class="gov-buttons">
+    <button onclick="startGovVoice()">🎤 البحث بالصوت</button>
+    <button onclick="toggleGovSimple()" id="govSimpleBtn">📖 الشرح المبسط: مغلق</button>
+    <button onclick="readGovPage()">🔊 قراءة الصفحة</button>
+    <button onclick="stopGovReading()">⏹ إيقاف القراءة</button>
+</div>
+
+<p id="govCount"></p>
+
+<div class="gov-grid" id="govGrid"></div>
+<div id="govEmpty">لا توجد خدمات مطابقة لبحثك.</div>
+
+<section class="gov-info">
+    <h2>💜 الخدمات الحكومية للجميع</h2>
+    <p>تساعد أدوات الوصول في جعل المعلومات الحكومية أسهل استخدامًا:</p>
+    <ul>
+        <li>للمكفوفين: قراءة المعلومات والتعليمات صوتيًا.</li>
+        <li>للصم: عرض الخطوات والتعليمات بشكل مكتوب.</li>
+        <li>لصعوبات النطق: استخدام النصوص للتعبير عن الطلبات.</li>
+        <li>لكبار السن: خط واضح وواجهة بسيطة.</li>
+        <li>لصعوبات التعلم: شرح الخطوات بلغة سهلة.</li>
+        <li>للإعاقات الحركية: دعم لوحة المفاتيح وأدوات الوصول.</li>
+    </ul>
+</section>
+
+<section class="gov-warning">
+    <h3>⚠️ تنبيه مهم</h3>
+    <p>
+        الخدمات المعروضة هنا معلومات ونماذج تجريبية ضمن مشروع WASEL.
+        لا تمثل معاملات حكومية حقيقية أو حجز مواعيد أو إصدار وثائق.
+        لتنفيذ أي معاملة، استخدم الموقع الرسمي للجهة الحكومية المختصة.
+    </p>
+</section>
+
+</main>
+
+<script>
+const govServices = [
+{
+id:1,
+icon:"🪪",
+title:"الهوية والوثائق الشخصية",
+category:"وثائق",
+description:"تعرف على المعلومات العامة المتعلقة بالهوية والوثائق الشخصية.",
+simple:"هذه الخدمة تساعدك على معرفة معلومات عن الوثائق الشخصية.",
+details:"تختلف إجراءات إصدار الوثائق أو تجديدها حسب نوع الوثيقة والجهة المختصة. تحقق من المتطلبات الرسمية قبل زيارة الجهة."
+},
+{
+id:2,
+icon:"📄",
+title:"شهادات الميلاد والوثائق المدنية",
+category:"وثائق",
+description:"معلومات عامة عن شهادات الميلاد والوثائق المدنية.",
+simple:"تعرف على المعلومات المتعلقة بشهادات الميلاد والوثائق المدنية.",
+details:"تقدم الجهات المختصة خدمات تتعلق بالسجلات والوثائق المدنية. قد تختلف الأوراق المطلوبة حسب نوع المعاملة."
+},
+{
+id:3,
+icon:"🌍",
+title:"الإقامة والسفر",
+category:"إقامة",
+description:"تعرف على المعلومات المتعلقة بالإقامة والسفر والوثائق المطلوبة.",
+simple:"تعرف على معلومات الإقامة والسفر قبل تقديم طلبك.",
+details:"تختلف إجراءات الإقامة والتأشيرات حسب الحالة والجهة المختصة. راجع التعليمات الرسمية للحصول على المعلومات المحدثة."
+},
+{
+id:4,
+icon:"🚗",
+title:"رخصة القيادة",
+category:"مركبات",
+description:"معلومات عامة عن رخص القيادة وإجراءاتها.",
+simple:"تعرف على المعلومات التي قد تحتاجها بخصوص رخصة القيادة.",
+details:"تختلف شروط إصدار أو تجديد رخصة القيادة حسب الفئة والمتطلبات المعتمدة لدى الجهة الرسمية."
+},
+{
+id:5,
+icon:"🚘",
+title:"ترخيص المركبات",
+category:"مركبات",
+description:"تعرف على المعلومات المتعلقة بترخيص المركبات وتجديده.",
+simple:"هذه الخدمة تقدم معلومات عن ترخيص السيارات.",
+details:"تتضمن معاملات المركبات إجراءات ومتطلبات تختلف حسب نوع المركبة وحالتها. يجب التأكد من المعلومات من الجهة المختصة."
+},
+{
+id:6,
+icon:"💳",
+title:"الاستعلام عن الرسوم",
+category:"دفع",
+description:"تعرف على أهمية الاستعلام عن الرسوم الحكومية قبل الدفع.",
+simple:"قبل دفع أي رسوم، تأكد من المبلغ والجهة الرسمية.",
+details:"استخدم قنوات الدفع الرسمية فقط، وتحقق من رقم المعاملة والرسوم المطلوبة قبل إتمام أي عملية."
+},
+{
+id:7,
+icon:"🏠",
+title:"خدمات البلدية",
+category:"مواطن",
+description:"معلومات عن الخدمات البلدية والمرافق والخدمات المحلية.",
+simple:"تعرف على الخدمات التي تقدمها البلدية في منطقتك.",
+details:"تختلف الخدمات البلدية حسب المنطقة والبلدية، مثل الاستعلامات والخدمات المتعلقة بالمرافق والتصاريح."
+},
+{
+id:8,
+icon:"📅",
+title:"المواعيد الحكومية",
+category:"مواطن",
+description:"معلومات عن أهمية حجز المواعيد والاستعداد للزيارات الحكومية.",
+simple:"تعرف على كيفية الاستعداد لموعدك الحكومي.",
+details:"قد توفر بعض الجهات الحكومية نظامًا إلكترونيًا للمواعيد. تحقق من الموقع الرسمي لمعرفة إمكانية الحجز."
+},
+{
+id:9,
+icon:"📋",
+title:"متابعة الطلبات",
+category:"مواطن",
+description:"تعرف على طرق متابعة الطلبات والمعاملات لدى الجهات الحكومية.",
+simple:"يمكنك الاستعلام عن طلبك من خلال القنوات الرسمية.",
+details:"تختلف طرق متابعة المعاملات حسب الجهة، وقد تحتاج إلى رقم الطلب أو بيانات تحقق."
+},
+{
+id:10,
+icon:"🏛️",
+title:"الخدمات الإلكترونية الحكومية",
+category:"مواطن",
+description:"تعرف على مفهوم الخدمات الإلكترونية وطرق الوصول إليها.",
+simple:"بعض الخدمات الحكومية يمكن الوصول إليها عبر الإنترنت.",
+details:"تتيح الجهات الحكومية بعض الخدمات إلكترونيًا، وقد تتطلب تسجيل الدخول والتحقق من الهوية الرقمية."
+}
+];
+
+let govSimple = false;
+
+function renderGov() {
+    const search = document.getElementById("govSearch").value.toLowerCase().trim();
+    const category = document.getElementById("govCategory").value;
+
+    const results = govServices.filter(service => {
+        const matchesSearch =
+            (service.title + service.description + service.category)
+            .toLowerCase().includes(search);
+
+        const matchesCategory =
+            category === "all" || service.category === category;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    const grid = document.getElementById("govGrid");
+    grid.innerHTML = "";
+
+    results.forEach(service => {
+        const card = document.createElement("article");
+        card.className = "gov-card";
+
+        card.innerHTML = `
+            <div class="gov-icon">${service.icon}</div>
+            <h3>${service.title}</h3>
+            <span class="gov-tag">${service.category}</span>
+            <p>${govSimple ? service.simple : service.description}</p>
+            <button onclick="readGovService(${service.id})">🔊 استمع</button>
+            <button onclick="showGovDetails(${service.id})">عرض التفاصيل</button>
+            <div class="gov-details" id="govDetails${service.id}">
+                ${service.details}
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+
+    document.getElementById("govCount").textContent =
+        "عدد الخدمات المعروضة: " + results.length;
+
+    document.getElementById("govEmpty").style.display =
+        results.length ? "none" : "block";
+}
+
+function showGovDetails(id) {
+    const box = document.getElementById("govDetails" + id);
+    box.style.display =
+        box.style.display === "block" ? "none" : "block";
+}
+
+function readGovService(id) {
+    const service = govServices.find(item => item.id === id);
+    if (!service) return;
+
+    speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(
+        service.title + ". " + service.description + ". " + service.details
+    );
+
+    speech.lang = "ar-SA";
+    speechSynthesis.speak(speech);
+}
+
+function readGovPage() {
+    speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(
+        document.querySelector(".gov-hero").innerText +
+        " " + document.querySelector(".gov-info").innerText
+    );
+
+    speech.lang = "ar-SA";
+    speechSynthesis.speak(speech);
+}
+
+function stopGovReading() {
+    speechSynthesis.cancel();
+}
+
+function toggleGovSimple() {
+    govSimple = !govSimple;
+
+    document.getElementById("govSimpleBtn").textContent =
+        govSimple
+        ? "📖 الشرح المبسط: مفتوح"
+        : "📖 الشرح المبسط: مغلق";
+
+    renderGov();
+}
+
+function startGovVoice() {
+    const Recognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!Recognition) {
+        alert("البحث الصوتي غير مدعوم في هذا المتصفح. جرب Chrome.");
+        return;
+    }
+
+    const recognition = new Recognition();
+    recognition.lang = "ar-SA";
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        document.getElementById("govSearch").value =
+            event.results[0][0].transcript;
+
+        renderGov();
+    };
+
+    recognition.onerror = function() {
+        alert("لم نتمكن من سماع الصوت. حاول مرة أخرى.");
+    };
+}
+
+document.getElementById("govSearch")
+    .addEventListener("input", renderGov);
+
+document.getElementById("govCategory")
+    .addEventListener("change", renderGov);
+
+renderGov();
+</script>
+
+<script src="../js/accessibility.js"></script>
+
+</body>
+</html>
